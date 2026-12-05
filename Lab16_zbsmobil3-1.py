@@ -1,3 +1,6 @@
+"""Graphing unemployment rates in Ohio. By Zach Stull. The name is the purpose of the program.
+Starter code was used from the textbook. 12/5/26"""
+
 from pathlib import Path
 import csv
 from datetime import datetime
