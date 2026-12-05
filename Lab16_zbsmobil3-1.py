@@ -7,19 +7,31 @@ from datetime import datetime
 
 import matplotlib.pyplot as plt
 
-path = Path('OHUR.csv')
-lines = path.read_text(encoding='utf-8').splitlines()
+try:
+    path = Path('OHUR.csv')
+    lines = path.read_text(encoding='utf-8').splitlines()
+except:
+    print("Path does not exist")
 
-reader = csv.reader(lines)
-header_row = next(reader)
-
+try:
+    reader = csv.reader(lines)
+    header_row = next(reader)
+except:
+    print("There was a problem reading the file")
 # Extract dates and unemployment rates.
 dates, rates = [], []
-for row in reader:
-    current_date = datetime.strptime(row[0], '%Y-%m-%d')
-    rate = float(row[1])
-    dates.append(current_date)
-    rates.append(rate)
+try:
+    for row in reader:
+        try:
+            current_date = datetime.strptime(row[0], '%Y-%m-%d')
+            rate = float(row[1])
+        except:
+            print("A file reading error occured")
+        else:
+            dates.append(current_date)
+            rates.append(rate)
+except:
+    print("The file was not read correctly")
 
 # Plot the rates.
 plt.style.use('seaborn-v0_8')
